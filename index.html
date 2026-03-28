@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Laporan Member</title>
+
+<style>
+body{
+    font-family:'Segoe UI',sans-serif;
+    background:#eef1f5;
+    padding:20px;
+}
+
+/* CARD */
+.container{
+    max-width:1000px;
+    margin:auto;
+    background:white;
+    padding:25px;
+    border-radius:14px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+/* BUTTON */
+.toggle-btn{
+    display:block;
+    margin:0 auto 15px;
+    padding:8px 14px;
+    border:none;
+    background:#444;
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+/* INPUT */
+.input-box{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+input{
+    padding:10px;
+    width:250px;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+button{
+    padding:10px 15px;
+    border:none;
+    background:#2f3542;
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+/* TABLE */
+table{
+    width:100%;
+    border-collapse:collapse;
+    table-layout:fixed;
+}
+
+th, td{
+    padding:14px;
+    text-align:center;
+    vertical-align:middle;
+    white-space:nowrap;
+}
+
+th{
+    background:#2f3542;
+    color:white;
+}
+
+tr{
+    border-bottom:1px solid #eee;
+    height:60px;
+}
+
+tr:hover{
+    background:#f5f6fa;
+}
+
+/* 🔥 NOMOR TERPILIH (BEDA BANGET) */
+.highlight-row{
+    background:linear-gradient(90deg,#eef4ff,#ffffff);
+}
+
+#nomorUtama{
+    font-family:monospace;
+    font-weight:bold;
+    color:#1e3a8a;
+    background:#e0ecff;
+    padding:6px 12px;
+    border-radius:8px;
+    border:1px solid #c7d2fe;
+    box-shadow:0 0 8px rgba(59,130,246,0.3);
+}
+
+/* NOMOR LAIN */
+.sensor{
+    font-family:monospace;
+    color:#999;
+}
+
+/* STATUS */
+.status{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-width:90px;
+    height:28px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:bold;
+}
+
+.success{ background:#d4edda; color:#2e7d32; }
+.pending{ background:#fff3cd; color:#856404; }
+.reject{ background:#f8d7da; color:#721c24; }
+
+/* PROGRESS */
+.progress-bar{
+    width:80%;
+    margin:auto;
+    height:8px;
+    background:#e0e0e0;
+    border-radius:10px;
+}
+
+.progress{
+    height:100%;
+    border-radius:10px;
+}
+
+/* FIX KOLOM NOMOR */
+td:nth-child(3){
+    width:230px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>LAPORAN MEMBER TERPILIH 2026</h1>
+
+<button class="toggle-btn" onclick="toggleEdit()">Sembunyikan Edit</button>
+
+<div class="input-box" id="editBox">
+    <input type="text" id="inputNomor" placeholder="Masukkan nomor">
+    <button onclick="ubahNomor()">Ubah Nomor</button>
+</div>
+
+<table>
+<tr>
+<th>Account Type</th>
+<th>Type</th>
+<th>No Terpilih</th>
+<th>Total Claim</th>
+<th>Progress</th>
+<th>Status</th>
+</tr>
+
+<tr class="highlight-row">
+<td>Jackpot Sensasional</td>
+<td>VIP Prioritas</td>
+<td id="nomorUtama">+62 822-9272-8915</td>
+<td><b>5,5 jt</b></td>
+<td><div class="progress-bar"><div class="progress" style="width:60%; background:#4caf50;"></div></div></td>
+<td><span class="status pending">Menunggu</span></td>
+</tr>
+
+<tr>
+<td>Free Scatter</td>
+<td>VIP Prioritas</td>
+<td class="sensor">+62 857-****-3716</td>
+<td><b>4,5 jt</b></td>
+<td><div class="progress-bar"><div class="progress" style="width:100%; background:#4caf50;"></div></div></td>
+<td><span class="status success">Success</span></td>
+</tr>
+
+<tr>
+<td>Get 350%</td>
+<td>VIP Prioritas</td>
+<td class="sensor">+62 853-****-1719</td>
+<td><b>6 jt</b></td>
+<td><div class="progress-bar"><div class="progress" style="width:100%; background:#4caf50;"></div></div></td>
+<td><span class="status success">Success</span></td>
+</tr>
+
+<tr>
+<td>Premium User</td>
+<td>VIP Prioritas</td>
+<td class="sensor">+62 878-****-5432</td>
+<td><b>5 jt</b></td>
+<td><div class="progress-bar"><div class="progress" style="width:80%; background:#4caf50;"></div></div></td>
+<td><span class="status success">Success</span></td>
+</tr>
+
+<tr>
+<td>Jackpot Sensasional</td>
+<td>-</td>
+<td class="sensor">+62 882-****-1741</td>
+<td>-</td>
+<td><div class="progress-bar"><div class="progress" style="width:20%; background:#dc3545;"></div></div></td>
+<td><span class="status reject">Ditolak</span></td>
+</tr>
+
+</table>
+</div>
+
+<script>
+function formatNomor(nomor){
+    nomor = nomor.replace(/^0/, "+62 ");
+    return nomor.replace(/(\d{3})(\d{4})(\d+)/, "$1-$2-$3");
+}
+
+function ubahNomor(){
+    let input = document.getElementById("inputNomor").value;
+    if(input){
+        document.getElementById("nomorUtama").innerText = formatNomor(input);
+    }
+}
+
+function toggleEdit(){
+    let box = document.getElementById("editBox");
+    let btn = document.querySelector(".toggle-btn");
+
+    if(box.style.display === "none"){
+        box.style.display = "block";
+        btn.innerText = "Sembunyikan Edit";
+    } else {
+        box.style.display = "none";
+        btn.innerText = "Tampilkan Edit";
+    }
+}
+</script>
+
+</body>
+  </html>
